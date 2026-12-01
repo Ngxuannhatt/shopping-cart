@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
 <html>
@@ -16,13 +17,13 @@
         <input type="hidden" name="action" value="registerUser">
 
         <label class="pad_top">Email:</label>
-        <input type="email" name="email" value="${user.email}" required><br>
+        <input type="email" name="email" value="<c:out value='${user.email}'/>" required><br>
 
         <label class="pad_top">First Name:</label>
-        <input type="text" name="firstName" value="${user.firstName}" required><br>
+        <input type="text" name="firstName" value="<c:out value='${user.firstName}'/>" required><br>
 
         <label class="pad_top">Last Name:</label>
-        <input type="text" name="lastName" value="${user.lastName}" required><br>
+        <input type="text" name="lastName" value="<c:out value='${user.lastName}'/>" required><br>
 
         <label>&nbsp;</label>
         <input type="submit" value="Register" class="margin_left">

@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!Doctype html>
 <html lang="en">
@@ -10,6 +11,9 @@
 <h1>
     CD list
 </h1>
+<c:if test="${cookie.firstNameCookie.value != null}">
+    <p> Wellcome Back, <c:out value = "${cookie.firstNameCookie.value}"/></p>
+</c:if>
 <table border="1">
     <thead>
     <tr>
@@ -75,6 +79,12 @@
 
         <a href="download?action=checkUser&amp;productCode=pf01">
             Paddlefoot - The First CD
+        </a><br>
+        <a href="download?action=checkUser&amp;productCode=pf02">
+            Paddlefoot - The second CD
+        </a><br>
+        <a href="download?action=checkUser&amp;productCode=jr01">
+            Joe Rut - Genuine Wood Grained Finish
         </a>
     </p>
 </body>

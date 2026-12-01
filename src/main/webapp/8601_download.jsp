@@ -24,6 +24,18 @@
             <td>Don't Make No Difference</td>
             <td><a href="/musicStore/sound/${product.code}/no_difference.mp3">MP3</a></td>
         </tr>
+         <tr>
+            <td>Thành Phố Phiêu Bồng </td>
+            <td><a href="/musicStore/sound/${product.code}/phieubong.mp3">MP3</a></td>
+         </tr>
+         <tr>
+            <td>Lênh Đênh </td>
+            <td><a href="/musicStore/sound/${product.code}/lenhdenh.mp3">MP3</a></td>
+         </tr>
+         <tr>
+            <td>Lưu Niên </td>
+            <td><a href="/musicStore/sound/${product.code}/luunien.mp3">MP3</a></td>
+         </tr>
     </table>
 
     <p><a href="?action=viewAlbums">View list of albums</a></p>

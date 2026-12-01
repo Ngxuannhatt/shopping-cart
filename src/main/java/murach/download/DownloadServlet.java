@@ -108,6 +108,16 @@ public class DownloadServlet extends HttpServlet {
         c.setPath("/");
         response.addCookie(c);
 
+        Cookie emailCookie = new Cookie("userEmail", email);
+        emailCookie.setMaxAge(60 * 60 * 24 * 365 * 3);
+        emailCookie.setPath("/");
+        response.addCookie(emailCookie);
+
+        Cookie firstNameCookie = new Cookie("firstNameCookie", firstName);
+        firstNameCookie.setMaxAge(60 * 60 * 24 * 365 * 3);
+        firstNameCookie.setPath("/");
+        response.addCookie(firstNameCookie);
+
         // Yêu cầu 3: Lấy đối tượng Product từ session để tạo URL chuyển hướng
         Product product = (Product) session.getAttribute("product");
         String url = "/" + product.getCode() + "_download.jsp";
