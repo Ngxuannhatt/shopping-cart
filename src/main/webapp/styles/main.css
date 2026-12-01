@@ -45,3 +45,13 @@ input[type="submit"] {
 .bottom-btn {
     margin-bottom: 8px;
 }
+table {
+    border: 1px solid black;
+    border-collapse: collapse;
+    margin-bottom: 1em;
+}
+th, td {
+    border: 1px solid black;
+    text-align: left;
+    padding: 0.5em;
+}

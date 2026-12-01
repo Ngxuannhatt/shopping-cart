@@ -26,6 +26,7 @@ public class Product implements Serializable {
     public void setCode(String code) {
         this.code = code;
     }
+    public String getcode(){ return code;}
 
     public double getPrice() {
         return price;

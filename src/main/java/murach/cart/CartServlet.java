@@ -8,13 +8,13 @@ public class CartServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-    String url= "/index.html";
+    String url= "/index.jsp";
     String action = request.getParameter("action");
     if (action == null){
         action = "cart";
     }
     if (action.equals("shop")){
-        url = "/index.html";
+        url = "/index.jsp";
     }else if (action.equals("cart")){
         String productCode = request.getParameter("productCode");
         String quantityString = request.getParameter("quantity");
@@ -56,7 +56,7 @@ public class CartServlet extends HttpServlet {
     else if (action.equals("complete")){
         HttpSession  session = request.getSession();
         session.removeAttribute("cart");
-        url = "/index.html";
+        url = "/index.jsp";
     }
         getServletContext().getRequestDispatcher(url).forward(request, response);
     }

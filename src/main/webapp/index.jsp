@@ -1,3 +1,4 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!Doctype html>
 <html lang="en">
 <head>
@@ -63,5 +64,18 @@
         </tr>
     </tbody>
 </table>
+<p>User Email: ${cookie.userEmail.value}</p>
+
+    <h1>List of albums</h1>
+
+    <p>
+        <a href="download?action=checkUser&amp;productCode=8601">
+            86 (the band) - True Life Songs and Pictures
+        </a><br>
+
+        <a href="download?action=checkUser&amp;productCode=pf01">
+            Paddlefoot - The First CD
+        </a>
+    </p>
 </body>
 </html>
