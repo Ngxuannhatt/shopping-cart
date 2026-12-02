@@ -35,11 +35,7 @@
                     <td class="right">${item.product.priceCurrencyFormat}</td>
                     <td class="right">${item.totalCurrencyFormat}</td>
                     <td>
-                        <form action="cart" method="post">
-                            <input type="hidden" name="productCode" value="${item.product.code}">
-                            <input type="hidden" name="quantity" value="0">
-                            <input type="submit" value="Remove Item">
-                        </form>
+                        <a href="cart?productCode=<c:out value='${item.product.code}'/>&amp;quantity=0">Remove Item</a>
                     </td>
                 </tr>
             </c:forEach>

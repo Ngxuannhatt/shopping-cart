@@ -6,9 +6,13 @@
 
     <!-- 1. Khai báo trang chủ tự động mở -->
     <welcome-file-list>
-        <welcome-file>index.html</welcome-file>
-        <welcome-file>index.jsp</welcome-file>
+        <welcome-file>loadProducts</welcome-file>
     </welcome-file-list>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
 
     <!-- 2. Khai báo Servlet (Trỏ tới class Java xử lý) -->
     <servlet>

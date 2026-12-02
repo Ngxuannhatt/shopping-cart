@@ -30,6 +30,7 @@ th,td{
 }
 label {
     float: left;
+    clear: left;
     width: 6em;
     margin-bottom: 0.5em;
 }
@@ -54,4 +55,7 @@ th, td {
     border: 1px solid black;
     text-align: left;
     padding: 0.5em;
+}
+br {
+    clear: both;
 }

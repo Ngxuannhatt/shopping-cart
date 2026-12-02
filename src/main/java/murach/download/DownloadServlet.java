@@ -5,6 +5,7 @@ import jakarta.servlet.*;
 import jakarta.servlet.http.*;
 import jakarta.servlet.annotation.WebServlet;
 
+
 import murach.business.User;
 import murach.data.UserIO;
 import murach.util.CookieUtil;
@@ -56,11 +57,12 @@ public class DownloadServlet extends HttpServlet {
 
         String productCode = request.getParameter("productCode");
         HttpSession session = request.getSession();
-
+        String filepath = getServletContext().getRealPath("/WEB-INF/products.txt");
         // Yêu cầu 2: Đọc thông tin Product từ file và lưu vào session
         ServletContext sc = this.getServletContext();
         String productPath = sc.getRealPath("/WEB-INF/products.txt");
-        Product product = ProductIO.getProduct(productCode);
+
+        Product product = ProductIO.getProduct(productCode, filepath);
         session.setAttribute("product", product);
 
         User user = (User) session.getAttribute("user");
@@ -79,7 +81,7 @@ public class DownloadServlet extends HttpServlet {
                     user = new User("", "", emailAddress);
                 }
                 session.setAttribute("user", user);
-                url = "/" + product.getCode() + "_download.jsp";
+                url = "/" + product.getCode().trim() + "_download.jsp";
             }
         } else {
             url = "/" + product.getCode() + "_download.jsp";
@@ -120,7 +122,7 @@ public class DownloadServlet extends HttpServlet {
 
         // Yêu cầu 3: Lấy đối tượng Product từ session để tạo URL chuyển hướng
         Product product = (Product) session.getAttribute("product");
-        String url = "/" + product.getCode() + "_download.jsp";
+        String url = "/" + product.getCode().trim() + "_download.jsp";
         return url;
     }
 

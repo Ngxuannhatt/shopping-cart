@@ -18,6 +18,7 @@ public class CartServlet extends HttpServlet {
     }else if (action.equals("cart")){
         String productCode = request.getParameter("productCode");
         String quantityString = request.getParameter("quantity");
+        String filepath = getServletContext().getRealPath("/WEB-INF/products.txt");
 
         HttpSession  session = request.getSession();
         Cart cart = (Cart) session.getAttribute("cart");
@@ -34,7 +35,7 @@ public class CartServlet extends HttpServlet {
         catch (NumberFormatException nfe){
             quantity =1 ;
         }
-        Product product = ProductIO.getProduct(productCode);
+        Product product = ProductIO.getProduct(productCode,filepath);
         if (product!= null){
             LineItem lineItem = new LineItem();
             lineItem.setProduct(product);
